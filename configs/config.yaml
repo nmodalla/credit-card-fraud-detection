@@ -1,0 +1,152 @@
+# Credit Card Fraud Detection Configuration
+
+# Application Settings
+app:
+  name: "Credit Card Fraud Detection API"
+  version: "1.0.0"
+  debug: false
+  log_level: "INFO"
+  host: "0.0.0.0"
+  port: 8000
+
+# Database Configuration
+database:
+  url: "postgresql://postgres:password@localhost:5432/fraud_detection"
+  pool_size: 10
+  max_overflow: 20
+  pool_timeout: 30
+  pool_recycle: 3600
+  echo: false
+
+# Redis Configuration
+redis:
+  url: "redis://localhost:6379/0"
+  max_connections: 10
+  socket_timeout: 5
+  socket_connect_timeout: 5
+
+# Model Configuration
+model:
+  path: "/app/models/best_fraud_model.pkl"
+  type: "random_forest"
+  version: "1.0.0"
+  features: 28
+  retrain_interval: 86400  # 24 hours in seconds
+  min_samples_for_retrain: 10000
+  
+# Fraud Detection Settings
+fraud_detection:
+  threshold: 0.5
+  confidence_threshold: 0.7
+  batch_size: 1000
+  max_batch_size: 10000
+  
+# API Configuration
+api:
+  title: "Credit Card Fraud Detection API"
+  description: "API for detecting credit card fraud using machine learning"
+  docs_url: "/docs"
+  redoc_url: "/redoc"
+  openapi_url: "/openapi.json"
+  
+# Security Settings
+security:
+  secret_key: "your-secret-key-change-in-production"
+  algorithm: "HS256"
+  access_token_expire_minutes: 30
+  cors_origins:
+    - "http://localhost:3000"
+    - "https://yourdomain.com"
+  
+# Rate Limiting
+rate_limiting:
+  default: "10/second"
+  predict: "100/second"
+  batch_predict: "10/second"
+  model_info: "5/second"
+  
+# Monitoring Settings
+monitoring:
+  enabled: true
+  prometheus_port: 9090
+  grafana_port: 3000
+  metrics_interval: 60
+  
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_path: "/app/logs/app.log"
+  max_file_size: "10MB"
+  backup_count: 5
+  console_output: true
+  
+# Performance Settings
+performance:
+  workers: 4
+  worker_class: "uvicorn.workers.UvicornWorker"
+  timeout: 120
+  keep_alive: 2
+  max_requests: 1000
+  max_requests_jitter: 100
+  
+# Data Processing
+data_processing:
+  chunk_size: 10000
+  parallel_processing: true
+  cache_size: 1000
+  
+# Feature Engineering
+feature_engineering:
+  scaling_method: "robust"
+  feature_selection: true
+  n_features: 20
+  pca_components: 28
+  
+# Model Training
+training:
+  test_size: 0.2
+  random_state: 42
+  cross_validation_folds: 5
+  sampling_method: "smote"
+  models:
+    - "logistic"
+    - "random_forest"
+    - "xgboost"
+  
+# Production Settings
+production:
+  auto_retrain: true
+  health_check_interval: 30
+  graceful_shutdown_timeout: 30
+  
+# Development Settings
+development:
+  auto_reload: true
+  debug_sql: false
+  mock_external_services: true
+
+# Environment-specific overrides
+environments:
+  development:
+    debug: true
+    log_level: "DEBUG"
+    database:
+      echo: true
+    monitoring:
+      enabled: false
+      
+  staging:
+    debug: false
+    log_level: "INFO"
+    monitoring:
+      enabled: true
+      
+  production:
+    debug: false
+    log_level: "WARNING"
+    performance:
+      workers: 8
+    security:
+      cors_origins:
+        - "https://yourdomain.com"

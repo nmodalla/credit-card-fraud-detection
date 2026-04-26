@@ -91,6 +91,26 @@ class CreditCardFraudDetector:
         except Exception as e:
             raise Exception(f"Error loading data: {str(e)}")
     
+    def load_data_from_dataframe(self, df: pd.DataFrame) -> pd.DataFrame:
+        """
+        Load data from DataFrame
+        
+        Args:
+            df: DataFrame with transaction data
+            
+        Returns:
+            Loaded DataFrame
+        """
+        self.data = df.copy()
+        print(f"Data loaded from DataFrame: {self.data.shape[0]} rows, {self.data.shape[1]} columns")
+        
+        # Display basic info
+        if 'Class' in self.data.columns:
+            print(f"Fraud cases: {self.data['Class'].sum()} ({self.data['Class'].mean()*100:.3f}%)")
+            print(f"Legitimate cases: {len(self.data) - self.data['Class'].sum()} ({(1-self.data['Class'].mean())*100:.3f}%)")
+        
+        return self.data
+    
     def preprocess_data(self) -> Tuple[pd.DataFrame, pd.Series]:
         """
         Preprocess the data for fraud detection
